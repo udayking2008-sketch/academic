@@ -1,0 +1,170 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Item:</label>
+    <select name="item" id="item">
+        {% for product in products %}
+        <option value="{{ product.id }}" data-stock="{{ product.stock }}">
+            {{ product.name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <label>Quantity:</label>
+    <input type="number" name="quantity" id="quantity">
+
+    <br><br>
+
+    <label>Balance:</label>
+    <input type="number" name="balance" id="balance" readonly>
+
+    <br><br>
+
+    <button type="submit">Sell</button>
+</form>
+
+<h3>Sales Details</h3>
+
+<table>
+    <tr>
+        <th>Item</th>
+        <th>Quantity</th>
+        <th>Balance</th>
+        <th>Date & Time</th>
+    </tr>
+
+    {% for x in items %}
+    <tr>
+        <td>{{ x.item.name }}</td>
+        <td>{{ x.quantity }}</td>
+        <td>{{ x.balance }}</td>
+        <td>{{ x.created_at }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<script>
+function calculateBalance() {
+    let item = document.getElementById("item");
+    let quantity = document.getElementById("quantity").value || 0;
+
+    let stock = item.options[item.selectedIndex].dataset.stock;
+
+    let balance = stock - quantity;
+
+    document.getElementById("balance").value = balance;
+}
+
+document.getElementById("item").addEventListener("change", calculateBalance);
+document.getElementById("quantity").addEventListener("input", calculateBalance);
+</script>
+
+</body>
+</html> -->
+
+
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sales</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>SALES PAGE</h1>
+        <a href="/" class="btn-link">Back to Products</a>
+    </div>
+
+    <div class="card">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Item</label>
+            <select name="item" id="item">
+                {% for product in products %}
+                <option value="{{ product.id }}" data-stock="{{ product.stock }}">
+                    {{ product.name }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Quantity</label>
+            <input type="number" name="quantity" id="quantity">
+
+            <label>Balance</label>
+            <input type="number" name="balance" id="balance" readonly>
+
+            <button type="submit">Sell</button>
+        </form>
+
+    </div>
+
+    <div class="card table-card">
+
+        <h2>Sales Details</h2>
+
+        <table>
+            <tr>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Balance</th>
+                <th>Date</th>
+            </tr>
+
+            {% for x in items %}
+            <tr>
+                <td>{{ x.item.name }}</td>
+                <td>{{ x.quantity }}</td>
+                <td>{{ x.balance }}</td>
+                <td>{{ x.created_at }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No sales yet</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+function updateBalance() {
+    let item = document.getElementById("item");
+    let quantity = parseInt(document.getElementById("quantity").value || 0);
+    let stock = parseInt(item.options[item.selectedIndex].dataset.stock || 0);
+
+    document.getElementById("balance").value = stock - quantity;
+}
+
+document.getElementById("item").addEventListener("change", updateBalance);
+document.getElementById("quantity").addEventListener("input", updateBalance);
+</script>
+
+</body>
+</html>
